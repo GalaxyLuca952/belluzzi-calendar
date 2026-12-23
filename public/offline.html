@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="it">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Agenda offline | Belluzzi Calendar</title>
+    <style>
+      body {
+        background: #f4f7fc;
+        color: #17243f;
+        font: 16px/1.5 system-ui;
+        margin: 40px auto;
+        width: min(92%, 660px);
+      }
+      h1 {
+        font-size: 26px;
+      }
+      p {
+        color: #51627b;
+      }
+      article {
+        padding: 16px;
+        border-radius: 12px;
+        background: white;
+        margin: 10px 0;
+        overflow-wrap: anywhere;
+      }
+      a {
+        color: #285ad6;
+      }
+    </style>
+  </head>
+  <body>
+    <h1>Belluzzi Calendar</h1>
+    <p>
+      Sei offline. Puoi consultare gli eventi salvati su questo dispositivo. Per
+      le modifiche e Google Calendar serve una connessione.
+    </p>
+    <main></main>
+    <a href="/">Riprova a collegarti</a>
+    <script>
+      const main = document.querySelector("main");
+      try {
+        const items =
+          JSON.parse(localStorage.getItem("belluzzi.calendar.v1") || "{}")
+            .events || [];
+        items.sort((a, b) =>
+          (a.date + a.start).localeCompare(b.date + b.start),
+        );
+        if (!items.length) main.textContent = "Nessun evento locale.";
+        for (const item of items) {
+          const row = document.createElement("article");
+          const date = item.date.split("-").reverse().join("/");
+          row.textContent = [
+            date,
+            item.allDay ? "Tutto il giorno" : item.start + " – " + item.end,
+            item.title,
+            item.location,
+          ]
+            .filter(Boolean)
+            .join(" · ");
+          main.append(row);
+        }
+      } catch {
+        main.textContent = "Agenda locale non disponibile.";
+      }
+    </script>
+  </body>
+</html>

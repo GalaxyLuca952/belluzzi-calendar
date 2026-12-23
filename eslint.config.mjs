@@ -8,6 +8,8 @@ const eslintConfig = defineConfig([
     // Default ignores of eslint-config-next:
     ".next/**",
     "out/**",
+    "public/pdf.worker.min.mjs",
+    "public/sw.js",
     "build/**",
     "next-env.d.ts",
   ]),
